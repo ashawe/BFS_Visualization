@@ -1,64 +1,110 @@
-body{
-	margin-top: 20px;
-	margin-left: 40px;
+/* Body */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f111a; /* deep space dark background */
+    color: #cfd8dc; /* soft futuristic text */
 }
 
-#canvas{
-	margin: 20px;
+/* Navbar buttons container */
+#canvas + div, #grid-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
 }
 
-.button{
-	background-color: #4CAF50; /* Green */
-	border: 5px solid #4CAF50;
-  	color: white;
-  	padding: 7px 20px;
-	margin-left: 20px;
-	margin-right: 20px;
-  	text-align: center;
-  	text-decoration: none;
-  	display: inline-block;
-  	font-size: 16px;
-	border-radius: 12px;
+/* Buttons - neon futuristic style */
+.button {
+    background: linear-gradient(135deg, #00fff0, #00c2ff); /* cyan neon gradient */
+    color: #0f111a;
+    font-weight: 600;
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,255,240,0.3);
 }
 
 .button:hover {
-	box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
-	cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,255,240,0.5);
 }
 
-.button:active{
-	Background-color: #2c522d;
-	border: 5px solid rgb(47, 65, 47);
-	box-shadow: 0 5px 10px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+.button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(0,255,240,0.2);
 }
 
-.row{
-	display: flex;
-	flex-direction: row;
+/* Canvas */
+#canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background-color: #1a1f2b; /* dark panel */
+    padding: 20px;
+    border-radius: 14px;
+    margin: 25px auto;
+    width: fit-content;
+    box-shadow: 0 8px 30px rgba(0,255,240,0.2);
 }
 
-.cell{
-	width: 20px;
-	height: 20px;
-	border: 1px solid #c2c2c2;
+/* Rows */
+.row {
+    display: flex;
+    gap: 3px;
 }
 
-.cell.wall{
-	background-color: black;
+/* Cells */
+.cell {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid #00c2ff;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    background-color: #10121a; /* deep space background */
 }
 
-.cell.start{
-	background-color: green !important;
+.cell:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0,255,240,0.5);
 }
 
-.cell.end{
-	background-color: red;
+/* Cell states - neon colors */
+.cell.wall { background-color: #3b3f55; }      /* dark gray wall */
+.cell.start { background-color: #00ff85; }     /* neon green start */
+.cell.end { background-color: #ff0044; }       /* neon red end */
+.cell.visited { background-color: #00c2ff; }   /* neon blue visited */
+.cell.path { background-color: #ffd700; }      /* neon yellow path */
+
+/* Grid controls - numbers input */
+#grid-controls input[type="number"] {
+    width: 60px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #00c2ff;
+    outline: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s ease;
+    background-color: #121526;
+    color: #cfd8dc;
 }
 
-.cell.visited{
-	background-color: blue;
+#grid-controls input[type="number"]:focus {
+    border-color: #00fff0;
+    box-shadow: 0 0 6px rgba(0,255,240,0.5);
 }
 
-.cell.path{
-	background-color: yellow;
+/* Warning text */
+#gridWarning {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 5px;
+    color: #ff0044; /* neon red warning */
 }
