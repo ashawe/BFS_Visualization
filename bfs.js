@@ -14,12 +14,52 @@ $( document ).ready(function() {
 	var cell_part1 = "<div class='cell' id='c";
 	var cell_part2 = "'></div>";
 
-    for ( var i = 0; i < ROW_NUM; i++ ) {
-    	$("#canvas").append(elem_part1 + "" + i + "" + elem_part2);
-    	for( var j = 0; j < COL_NUM ; j++ ){
-			$("#r" + i + "").append(cell_part1 + "" + i + "c" + j + "" + cell_part2);
+        function generateGrid(rows, cols) {
+    	$("#canvas").empty(); // clear old grid
+
+    	for (var i = 0; i < rows; i++) {
+    		$("#canvas").append(elem_part1 + i + elem_part2);
+    		for (var j = 0; j < cols; j++) {
+    			$("#r" + i).append(cell_part1 + i + "c" + j + cell_part2);
+    		}
     	}
+
+    	// re-bind dragger events for new cells
+    	$(".cell").each(function(){
+    		$(this).mousedown(function(e){ dragger(e,"down"); });
+    		$(this).mouseenter(function(e){ dragger(e,"enter"); });
+    	});
     }
+ 
+	    generateGrid(ROW_NUM, COL_NUM);
+
+		    // Update grid size on button click
+    $("#updateGridBtn").click(function () {
+        let rows = parseInt($("#rowsInput").val());
+        let cols = parseInt($("#colsInput").val());
+        let warning = $("#gridWarning");
+
+        if (isNaN(rows) || isNaN(cols) || rows < 5 || cols < 5) {
+            warning.show().text("❌ Minimum grid size is 5x5.");
+            return;
+        }
+
+        // Calculate maximum possible grid size for screen
+        let cellSize = 20; // each cell is ~20px (check your CSS if different)
+        let maxRows = Math.floor((window.innerHeight - 120) / cellSize); // minus space for buttons
+        let maxCols = Math.floor(window.innerWidth / cellSize);
+
+        if (rows > maxRows || cols > maxCols) {
+            warning.show().text(`⚠️ Large grid! Recommended max: ${maxRows} x ${maxCols}`);
+        } else {
+            warning.hide();
+        }
+
+        // regenerate grid
+        generateGrid(rows, cols);
+    });
+
+
 
     $(document).mousedown(function(){
     	window.IS_CLICKED = true;
@@ -51,27 +91,16 @@ $( document ).ready(function() {
 		}
     }
 
-    $(".cell").each(function(){
-    	$(this).mousedown(function(e){
-    		dragger(e,"down");
-    	});
-    	$(this).mouseenter(function(e){
-    		dragger(e,"enter");
-    	});
-    });
-
     $("#reset").click(function(){
-		$(".cell").removeClass("wall");
-		$(".cell").removeClass("start");
-		$(".cell").removeClass("end");
-		$(".cell").removeClass("visited");
-		$(".cell").removeClass("path");
-    });
+    $("#canvas .cell").removeClass("wall start end visited path");
+    window.IS_SELECTED = false;   // reset the selection flags
+    window.IS_START_SELECTED = false;
+    window.IS_END_SELECTED = false;
+});
 
-    $("#clear").click(function(){
-		$(".cell").removeClass("visited");
-		$(".cell").removeClass("path");
-    });
+$("#clear").click(function(){
+    $("#canvas .cell").removeClass("visited path");
+});
 
     $("#selectStart").click(function(){
 		window.IS_SELECTING_START = true;
@@ -192,17 +221,23 @@ $( document ).ready(function() {
     	$("#reset").prop("disabled",true);
     	$("#selectStart").prop("disabled",true);
     	$("#selectEnd").prop("disabled",true);
-		if(window.IS_SELECTED){
-			window.arr = Array();
-			window.startNode = $('.start');
-			$(window.startNode).attr("prev-elem",0);
-			window.endNode = $('.end');
-			window.found = false;
-			window.arr.push(window.startNode)
-			if( !window.found || window.arr.length != 0 ){
-				window.timer = setInterval(bfs);	
-			}
-		}
+		if (window.IS_SELECTED) {
+   			window.arr = [];
+    		window.startNode = $('.start')[0]; // select the first start cell
+    		$(window.startNode).attr("prev-elem", 0);
+    		window.endNode = $('.end')[0];     // select the first end cell
+    		window.found = false;
+    		window.arr.push(window.startNode);
+			
+    	if (!window.found || window.arr.length != 0) {
+        	window.timer = setInterval(bfs, 30);
+    }
+		if (!window.startNode || !window.endNode) {
+    		alert("Please select both start and end cells!");
+    		return;
+}
+}
+
     });
 
 });
